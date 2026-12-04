@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KHAN BHAI Phase 2 Network Check</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#090d12;color:#f4f7fb;font:16px system-ui,-apple-system,sans-serif;padding:22px;line-height:1.55}
+main{max-width:620px;margin:auto}h1{font-size:22px;color:#56CCF2}.muted{color:#aab6c4;font-size:14px}
+.card{background:#141c26;border:1px solid #344252;border-radius:12px;padding:16px;margin:14px 0}
+.status{font-weight:700}.wait{color:#f3cf68}.ok{color:#62d69b}.bad{color:#ff8585}
+button{background:#56CCF2;color:#071018;border:0;border-radius:9px;padding:12px 18px;font-weight:700;font-size:16px}
+small{color:#aab6c4}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<h1>KHAN BHAI Phase 2 — Network Check</h1>
+<p class="muted">ဒီစာမျက်နှာသည် သီးခြားစမ်းသပ်ရန်သာဖြစ်သည်။ QR မထုတ်ပါ၊ Batch / Quota / Token မပြင်ပါ။</p>
+<div class="card"><b>စမ်းသပ်နည်း</b><p>အောက်ပါခလုတ်ကိုနှိပ်ပါ။ GitHub Pages မှတစ်ဆင့် Phase 2 Supabase ကို တိုက်ရိုက်ဖတ်ရှုနိုင်မှုကိုသာ စစ်ဆေးပါမည်။</p><button id="run">စမ်းသပ်မည်</button></div>
+<div class="card"><div>1. GitHub Pages စာမျက်နှာ</div><div class="status ok">ဖွင့်ထားနိုင်ပါက အောင်မြင်</div></div>
+<div class="card"><div>2. Supabase Auth Health</div><div id="auth" class="status wait">မစမ်းရသေးပါ</div><small id="authDetail"></small></div>
+<div class="card"><div>3. Supabase Product List (ဖတ်ရှုခြင်းသာ)</div><div id="db" class="status wait">မစမ်းရသေးပါ</div><small id="dbDetail"></small></div>
+<p class="muted">မှတ်ချက် — စမ်းသပ်မှုအောင်မြင်ခြင်းသည် QR ထုတ်/Scan လုပ်ငန်းစဉ် အားလုံးအောင်မြင်ကြောင်း မဆိုလိုပါ။</p>
+</main>
+<script>
+const URL='https://tarugabpwpqoneojxhmy.supabase.co';
+const KEY='sb_publishable__Sj91f4fmRXCKuYLSagtIw_3b4QiGt5';
+async function check(path,headers={}){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(URL+path,{method:'GET',headers,signal:ctl.signal,cache:'no-store'});const body=await r.text();return {ok:r.ok,status:r.status,body};}finally{clearTimeout(timer)}}
+document.getElementById('run').onclick=async()=>{
+const btn=document.getElementById('run');btn.disabled=true;btn.textContent='စစ်ဆေးနေသည်…';
+for(const id of ['auth','db']){document.getElementById(id).className='status wait';document.getElementById(id).textContent='စစ်ဆေးနေသည်…'}
+try{const a=await check('/auth/v1/health',{apikey:KEY});document.getElementById('auth').className='status '+(a.ok?'ok':'bad');document.getElementById('auth').textContent=a.ok?'အောင်မြင် — HTTP '+a.status:'မအောင်မြင် — HTTP '+a.status;document.getElementById('authDetail').textContent=a.body.slice(0,180)}
+catch(e){document.getElementById('auth').className='status bad';document.getElementById('auth').textContent='မအောင်မြင် — '+(e.name==='AbortError'?'12 စက္ကန့်ကျော်၍ timeout':e.message);document.getElementById('authDetail').textContent=''}
+try{const d=await check('/rest/v1/token_products?select=code,name,is_active&order=display_order',{apikey:KEY,Authorization:'Bearer '+KEY});document.getElementById('db').className='status '+(d.ok?'ok':'bad');document.getElementById('db').textContent=d.ok?'အောင်မြင် — HTTP '+d.status:'မအောင်မြင် — HTTP '+d.status;document.getElementById('dbDetail').textContent=d.ok?JSON.parse(d.body).map(x=>x.name).join('၊ '):d.body.slice(0,180)}
+catch(e){document.getElementById('db').className='status bad';document.getElementById('db').textContent='မအောင်မြင် — '+(e.name==='AbortError'?'12 စက္ကန့်ကျော်၍ timeout':e.message);document.getElementById('dbDetail').textContent=''}
+btn.disabled=false;btn.textContent='ထပ်မံစမ်းသပ်မည်';
+};
+</script></body></html>
