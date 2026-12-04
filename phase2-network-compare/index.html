@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>KHAN BHAI — Supabase Route Compare</title>
+<style>
+body{margin:0;padding:20px;background:#090d12;color:#f4f7fb;font:16px system-ui;line-height:1.6}main{max-width:620px;margin:auto}h1{color:#56CCF2;font-size:22px}.muted{color:#aab6c4;font-size:14px}.card{background:#141c26;border:1px solid #344252;border-radius:12px;padding:15px;margin:14px 0}.status{font-weight:700}.wait{color:#f3cf68}.ok{color:#62d69b}.bad{color:#ff8585}button{background:#56CCF2;color:#071018;border:0;border-radius:9px;padding:12px 18px;font-weight:700;font-size:16px}small{color:#aab6c4;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>KHAN BHAI — Supabase လမ်းကြောင်း နှိုင်းယှဉ်စမ်းသပ်မှု</h1>
+<p class="muted">Phase 1 နဲ့ Phase 2 ရဲ့ Supabase server နှစ်ခုကို ဖုန်း Browser တစ်ခုတည်းကနေ VPN မပါဘဲ ရောက်နိုင်မှု နှိုင်းယှဉ်ရန်ဖြစ်သည်။ Read-only ဖြစ်ပြီး QR၊ Batch၊ Quota၊ Token မပြင်ပါ။</p>
+<div class="card"><button id="run">နှိုင်းယှဉ်စမ်းသပ်မည်</button><p class="muted">စမ်းသပ်မှုတစ်ခုစီသည် ၁၂ စက္ကန့်အထိ စောင့်ပါမည်။</p></div>
+<div class="card"><b>Phase 1 — Supabase Auth</b><div id="p1" class="status wait">မစမ်းရသေးပါ</div><small id="p1d"></small></div>
+<div class="card"><b>Phase 2 — Supabase Auth</b><div id="p2" class="status wait">မစမ်းရသေးပါ</div><small id="p2d"></small></div>
+<div class="card"><b>Phase 2 — Product List (ဖတ်ရှုခြင်းသာ)</b><div id="db" class="status wait">မစမ်းရသေးပါ</div><small id="dbd"></small></div>
+<p class="muted">Phase 1 နှင့် Phase 2 ရလဒ် မတူပါက project domain သို့မဟုတ် network route ကွာခြားမှုကို ဆက်လက်စစ်ဆေးနိုင်မည်။ နှစ်ခုလုံး မရပါက Supabase domain များကို network က မရောက်နိုင်ခြင်း ဖြစ်နိုင်သည်။</p>
+</main><script>
+const tests=[
+{id:'p1',url:'https://vefqgexluwfwabdapklf.supabase.co/auth/v1/health',key:'sb_publishable_8eMPJ9XTY1RIKxRhG4O1Aw_vLPcFm8R'},
+{id:'p2',url:'https://tarugabpwpqoneojxhmy.supabase.co/auth/v1/health',key:'sb_publishable__Sj91f4fmRXCKuYLSagtIw_3b4QiGt5'},
+{id:'db',url:'https://tarugabpwpqoneojxhmy.supabase.co/rest/v1/token_products?select=code,name,is_active&order=display_order',key:'sb_publishable__Sj91f4fmRXCKuYLSagtIw_3b4QiGt5'}
+];
+async function runOne(t){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(t.url,{headers:{apikey:t.key,Authorization:'Bearer '+t.key},cache:'no-store',signal:ctl.signal});const body=await r.text();return {ok:r.ok,status:r.status,body}}finally{clearTimeout(timer)}}
+document.getElementById('run').onclick=async()=>{const b=document.getElementById('run');b.disabled=true;b.textContent='စစ်ဆေးနေသည်…';for(const t of tests){const el=document.getElementById(t.id);el.className='status wait';el.textContent='စစ်ဆေးနေသည်…';document.getElementById(t.id+'d').textContent=''}for(const t of tests){try{const r=await runOne(t);const el=document.getElementById(t.id);el.className='status '+(r.ok?'ok':'bad');el.textContent=(r.ok?'အောင်မြင်':'မအောင်မြင်')+' — HTTP '+r.status;document.getElementById(t.id+'d').textContent=t.id==='db'&&r.ok?JSON.parse(r.body).map(x=>x.name).join('၊ '):r.body.slice(0,160)}catch(e){const el=document.getElementById(t.id);el.className='status bad';el.textContent='မအောင်မြင် — '+(e.name==='AbortError'?'12 စက္ကန့်ကျော် timeout':'Load failed');document.getElementById(t.id+'d').textContent=''}}b.disabled=false;b.textContent='ထပ်မံစမ်းသပ်မည်'};
+</script></body></html>
