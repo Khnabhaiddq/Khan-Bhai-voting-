@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>KHAN BHAI — Alternative Server Route Check</title>
+<style>
+body{margin:0;padding:20px;background:#090d12;color:#f4f7fb;font:16px system-ui;line-height:1.6}main{max-width:620px;margin:auto}h1{color:#56CCF2;font-size:22px}.muted{color:#aab6c4;font-size:14px}.card{background:#141c26;border:1px solid #344252;border-radius:12px;padding:15px;margin:14px 0}.status{font-weight:700}.wait{color:#f3cf68}.ok{color:#62d69b}.bad{color:#ff8585}button{background:#56CCF2;color:#071018;border:0;border-radius:9px;padding:12px 18px;font-weight:700;font-size:16px}small{color:#aab6c4;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>KHAN BHAI — အခြား Server လမ်းကြောင်း စစ်ဆေးမှု</h1>
+<p class="muted">VPN မပါဘဲ Vercel နဲ့ Netlify လမ်းကြောင်းတွေကို ဖုန်း Browser က ရောက်နိုင်မနိုင် စစ်ဆေးရန်ဖြစ်သည်။ Supabase၊ Production၊ QR၊ Batch၊ Quota၊ Token တို့ကို မထိပါ။</p>
+<div class="card"><button id="run">Server လမ်းကြောင်း စစ်မည်</button><p class="muted">စမ်းသပ်မှုတစ်ခုစီ ၁၀ စက္ကန့်အထိ စောင့်ပါမည်။</p></div>
+<div class="card"><b>Vercel — vercel.app</b><div id="vapp" class="status wait">မစမ်းရသေးပါ</div><small id="vappd"></small></div>
+<div class="card"><b>Vercel — vercel.com</b><div id="vcom" class="status wait">မစမ်းရသေးပါ</div><small id="vcomd"></small></div>
+<div class="card"><b>Netlify — netlify.app</b><div id="napp" class="status wait">မစမ်းရသေးပါ</div><small id="nappd"></small></div>
+<div class="card"><b>Netlify — netlify.com</b><div id="ncom" class="status wait">မစမ်းရသေးပါ</div><small id="ncomd"></small></div>
+<p class="muted">အောင်မြင်သည်ဆိုသည်မှာ ထို Provider ၏ Domain ကို Browser က ရောက်နိုင်ကြောင်းသာ ဆိုလိုသည်။ Server Function နဲ့ Supabase ချိတ်ဆက်မှုကို သီးခြားစမ်းသပ်ရပါမည်။</p>
+</main><script>
+const tests=[
+{id:'vapp',url:'https://vercel.app/'},{id:'vcom',url:'https://vercel.com/'},
+{id:'napp',url:'https://netlify.app/'},{id:'ncom',url:'https://netlify.com/'}
+];
+async function check(t){const c=new AbortController();const timer=setTimeout(()=>c.abort(),10000);try{await fetch(t.url,{mode:'no-cors',cache:'no-store',signal:c.signal});return true}finally{clearTimeout(timer)}}
+document.getElementById('run').onclick=async()=>{const b=document.getElementById('run');b.disabled=true;b.textContent='စစ်ဆေးနေသည်…';for(const t of tests){document.getElementById(t.id).className='status wait';document.getElementById(t.id).textContent='စစ်ဆေးနေသည်…';document.getElementById(t.id+'d').textContent=''}for(const t of tests){try{await check(t);document.getElementById(t.id).className='status ok';document.getElementById(t.id).textContent='ရောက်ရှိနိုင်သည်';document.getElementById(t.id+'d').textContent='Domain response ရရှိပါသည်'}catch(e){document.getElementById(t.id).className='status bad';document.getElementById(t.id).textContent='မရောက်နိုင် — '+(e.name==='AbortError'?'Timeout':'Load failed')}}b.disabled=false;b.textContent='ထပ်မံစစ်ဆေးမည်'};
+</script></body></html>
