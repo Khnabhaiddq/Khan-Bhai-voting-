@@ -9,11 +9,11 @@
 <style>
 :root{color-scheme:dark;--bg:#050607;--panel:#101316;--line:#252c31;--blue:#56CCF2;--white:#f5f7f8;--muted:#aab4ba}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#14232b 0,transparent 42%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;min-height:100vh}
-.wrap{width:min(100% - 32px,900px);margin:auto}.hero{text-align:center;padding:46px 0 30px}
-.logo{width:min(72vw,270px);height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:50%;display:block;margin:0 auto 20px;box-shadow:0 0 0 1px #30373c,0 14px 50px #000}
-.wordmark{font-size:clamp(30px,8vw,48px);font-weight:900;letter-spacing:.08em;margin:0;color:var(--white)}
-.sub{margin:7px 0 0;color:var(--blue);font-weight:700;letter-spacing:.16em;font-size:13px}
-.intro{color:var(--muted);font-size:15px;line-height:1.8;margin:18px auto 0;max-width:520px}
+.wrap{width:min(100% - 32px,900px);margin:auto}.hero{display:flex;align-items:center;justify-content:flex-start;gap:15px;padding:22px 0 20px;border-bottom:1px solid var(--blue);background:linear-gradient(110deg,rgba(0,0,0,.98),rgba(3,13,19,.96),rgba(0,0,0,.98))}
+.logo{display:block;width:108px;height:108px;flex:0 0 108px;aspect-ratio:1/1;object-fit:contain;border-radius:50%;margin:0;border:1px solid rgba(86,204,242,.65);box-shadow:0 0 0 3px rgba(86,204,242,.07),0 0 18px rgba(86,204,242,.24),0 8px 18px rgba(0,0,0,.95)}
+.brand{min-width:0}.wordmark{font-size:clamp(25px,7vw,38px);font-weight:900;letter-spacing:.7px;margin:0;color:var(--white);line-height:1.2}
+.sub{margin:4px 0 0;color:var(--blue);font-weight:800;letter-spacing:.6px;font-size:clamp(9px,2.7vw,13px);line-height:1.45}
+.intro{color:var(--muted);font-size:15px;line-height:1.8;margin:18px auto 0;max-width:520px;text-align:center}
 .section-label{font-size:12px;letter-spacing:.2em;color:var(--blue);font-weight:800;text-align:center;margin:24px 0 14px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 auto 38px}
 .card{background:linear-gradient(145deg,#14191d,#0d1012);border:1px solid var(--line);border-radius:18px;padding:24px 18px 20px;min-height:210px;display:flex;flex-direction:column;align-items:flex-start}
@@ -23,17 +23,16 @@
 .link:active{transform:scale(.98)}.link:hover{filter:brightness(1.08)}
 footer{border-top:1px solid var(--line);padding:24px 0 34px;text-align:center;color:var(--muted);font-size:13px;line-height:1.9}
 footer strong{color:var(--white)}footer a{color:var(--blue);text-decoration:none}
-@media(max-width:520px){.hero{padding-top:32px}.cards{grid-template-columns:1fr}.card{min-height:190px}.logo{width:min(68vw,240px)}}
+@media(max-width:520px){.hero{gap:12px;padding:16px 0}.logo{width:76px;height:76px;flex-basis:76px}.wordmark{font-size:clamp(21px,6vw,30px)}.cards{grid-template-columns:1fr}.card{min-height:190px}}.cards{grid-template-columns:1fr}.card{min-height:190px}.logo{width:min(68vw,240px)}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header class="hero">
-<img class="logo" src="logo.jpg" alt="KHAN BHAI Street Food & BBQ Logo" onerror="this.style.display='none';document.getElementById('wordmark').hidden=false">
-<h1 class="wordmark" id="wordmark" hidden>KHAN BHAI</h1>
-<p class="sub">STREET FOOD &amp; BBQ</p>
-<p class="intro">KHAN BHAI ရဲ့ ဝန်ဆောင်မှုများကို တစ်နေရာတည်းမှာ ရွေးချယ်အသုံးပြုနိုင်ပါပြီ။</p>
+<img class="logo" src="logo.jpg" alt="KHAN BHAI Street Food & BBQ Logo">
+<div class="brand"><h1 class="wordmark">KHAN BHAI</h1><p class="sub">STREET FOOD &amp; BBQ</p></div>
 </header>
+<p class="intro">KHAN BHAI ရဲ့ ဝန်ဆောင်မှုများကို တစ်နေရာတည်းမှာ ရွေးချယ်အသုံးပြုနိုင်ပါပြီ။</p>
 <p class="section-label">OUR SERVICES</p>
 <section class="cards" aria-label="KHAN BHAI services">
 <article class="card">
